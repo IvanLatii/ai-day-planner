@@ -7,26 +7,26 @@ import { useVoiceDictation } from "@/lib/voice/useVoiceDictation";
 import { PAGE_HEADING_CLASS, PRIMARY_BUTTON_CLASS } from "@/lib/ui";
 
 const ERROR_MESSAGES: Record<string, string> = {
-  missing_api_key: "ШІ тимчасово недоступний (немає ключа). Спробуй пізніше.",
-  network_error: "Немає з'єднання з ШІ. Перевір інтернет і спробуй ще раз.",
-  empty_response: "ШІ не відповів. Спробуй ще раз.",
-  quota_exceeded: "Безкоштовний ліміт ШІ на сьогодні вичерпано. Спробуй пізніше.",
+  missing_api_key: "AI is temporarily unavailable (no key). Try again later.",
+  network_error: "No connection to AI. Check your internet and try again.",
+  empty_response: "AI did not respond. Try again.",
+  quota_exceeded: "The free AI limit for today is used up. Try again later.",
 };
 
 function errorMessage(reason: string): string {
-  return ERROR_MESSAGES[reason] ?? "Не вдалося розібрати. Спробуй ще раз.";
+  return ERROR_MESSAGES[reason] ?? "Couldn't sort that into tasks. Try again.";
 }
 
 const VOICE_ERROR_MESSAGES: Record<string, string> = {
-  "not-allowed": "Немає доступу до мікрофона. Дозволь доступ у налаштуваннях браузера.",
-  "audio-capture": "Мікрофон недоступний. Перевір пристрій і спробуй ще раз.",
-  network: "Немає з'єднання для розпізнавання голосу. Спробуй ще раз.",
+  "not-allowed": "No microphone access. Allow it in your browser settings.",
+  "audio-capture": "Microphone unavailable. Check your device and try again.",
+  network: "No connection for voice recognition. Try again.",
 };
 
 function voiceErrorMessage(reason: string): string {
   return (
     VOICE_ERROR_MESSAGES[reason] ??
-    "Не вдалося розпізнати голос. Спробуй ще раз або допиши текстом."
+    "Couldn't recognise your voice. Try again or finish by typing."
   );
 }
 
@@ -175,7 +175,7 @@ export default function CapturePage() {
 
     if (text.trim().length === 0) {
       setShake(true);
-      setToast("Спершу напиши щось");
+      setToast("Write something first");
       navigator.vibrate?.(150);
       window.setTimeout(() => setShake(false), 400);
       window.setTimeout(() => setToast(null), 2000);
@@ -194,10 +194,10 @@ export default function CapturePage() {
           className="flex min-h-11 w-fit items-center gap-1.5 rounded-md bg-zinc-100 px-6 text-sm font-medium text-zinc-600 active:scale-95 dark:bg-zinc-800 dark:text-zinc-300"
         >
           <BackIcon />
-          Назад
+          Back
         </button>
 
-        <h1 className={PAGE_HEADING_CLASS}>Що в голові?</h1>
+        <h1 className={PAGE_HEADING_CLASS}>What's on your mind?</h1>
       </div>
 
       <div className="flex flex-1 flex-col">
@@ -207,7 +207,7 @@ export default function CapturePage() {
             setText(e.target.value);
             if (status === "error") setStatus("idle");
           }}
-          placeholder="наприклад: подзвонити бухгалтеру, купити молоко..."
+          placeholder="for example: call the accountant, buy milk..."
           autoFocus
           className={`min-h-[22vh] flex-1 resize-none border-none bg-zinc-100 p-4 text-base text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-400 dark:bg-zinc-800 dark:text-zinc-50 dark:placeholder:text-zinc-400 dark:focus:ring-zinc-600 ${
             showInterim ? "rounded-t-md" : "rounded-md"
@@ -227,7 +227,7 @@ export default function CapturePage() {
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-center gap-2 text-sm font-medium text-zinc-500 dark:text-zinc-400">
             <WaveformIcon />
-            Слухаю…
+            Listening…
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button
@@ -235,14 +235,14 @@ export default function CapturePage() {
               onClick={handleCancelRecording}
               className="flex h-11 items-center justify-center rounded-md bg-zinc-100 px-6 text-sm font-medium text-zinc-700 active:scale-95 dark:bg-zinc-800 dark:text-zinc-300"
             >
-              Скасувати
+              Cancel
             </button>
             <button
               type="button"
               onClick={handleConfirmRecording}
               className="flex h-11 items-center justify-center rounded-md bg-zinc-100 px-6 text-sm font-medium text-zinc-700 active:scale-95 dark:bg-zinc-800 dark:text-zinc-300"
             >
-              Підтвердити
+              Confirm
             </button>
           </div>
         </div>
@@ -257,7 +257,7 @@ export default function CapturePage() {
               className="flex h-11 items-center justify-center gap-1.5 rounded-md bg-zinc-100 px-6 text-sm font-medium text-zinc-600 active:scale-95 dark:bg-zinc-800 dark:text-zinc-300"
             >
               <ClearIcon />
-              Очистити
+              Clear
             </button>
           )}
           {voiceSupported && (
@@ -267,7 +267,7 @@ export default function CapturePage() {
               className="flex h-11 items-center justify-center gap-1.5 rounded-md bg-zinc-100 px-6 text-sm font-medium text-zinc-600 active:scale-95 dark:bg-zinc-800 dark:text-zinc-300"
             >
               <MicIcon />
-              Диктувати
+              Dictate
             </button>
           )}
         </div>
@@ -300,7 +300,7 @@ export default function CapturePage() {
           className={`${PRIMARY_BUTTON_CLASS} mt-4`}
         >
           <MicIcon />
-          Записати задачі
+          Capture tasks
         </button>
       ) : (
         <button
@@ -310,15 +310,15 @@ export default function CapturePage() {
         >
           {status === "loading" ? (
             <>
-              Розбираю
+              Sorting
               <LoadingDots />
             </>
           ) : status === "error" ? (
-            "Спробувати ще раз"
+            "Try again"
           ) : (
             <>
               <SparkleIcon />
-              Розібрати на задачі
+              Sort into tasks
             </>
           )}
         </button>

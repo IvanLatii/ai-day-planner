@@ -70,7 +70,7 @@ export function TagEditor({
           <button
             type="button"
             onClick={() => remove(tag)}
-            aria-label={`Видалити тег ${tag}`}
+            aria-label={`Remove tag ${tag}`}
             className="-m-1 flex h-6 w-6 items-center justify-center rounded-full text-zinc-400 active:scale-95 dark:text-zinc-500"
           >
             <XIcon />
@@ -94,14 +94,14 @@ export function TagEditor({
             }
           }}
           onBlur={commit}
-          placeholder="тег"
+          placeholder="tag"
           className="h-8 w-24 rounded-full bg-zinc-100 px-3 text-xs text-zinc-900 outline-none dark:bg-zinc-800 dark:text-zinc-50"
         />
       ) : (
         <button
           type="button"
           onClick={() => setAdding(true)}
-          aria-label="Додати тег"
+          aria-label="Add tag"
           className="flex h-8 min-w-8 items-center justify-center rounded-full bg-zinc-100 px-3 text-sm font-medium text-zinc-400 active:scale-95 dark:bg-zinc-800 dark:text-zinc-500"
         >
           +
@@ -176,7 +176,7 @@ export function InboxTaskCard({
         >
           {task.unparsed && (
             <span className="mb-1 inline-block rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700 dark:bg-orange-500/20 dark:text-orange-300">
-              перевір руками
+              check by hand
             </span>
           )}
           <div className="line-clamp-2 font-normal leading-snug text-zinc-900 dark:text-zinc-50">
@@ -195,7 +195,7 @@ export function InboxTaskCard({
             moveToToday(task.id);
             onMove?.(task);
           }}
-          aria-label="Перенести у Сьогодні"
+          aria-label="Move to Today"
           className="flex min-h-11 w-8 shrink-0 items-center justify-center active:scale-95"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-md bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
@@ -227,7 +227,7 @@ export function TodayTaskCard({
           toggleDone(task.id);
           onDone?.(task);
         }}
-        aria-label={isDone ? "Скасувати виконання" : "Позначити виконаною"}
+        aria-label={isDone ? "Mark as not done" : "Mark as done"}
         className="-ml-2.5 flex min-h-11 min-w-11 shrink-0 items-center justify-center"
       >
         <span

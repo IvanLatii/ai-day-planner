@@ -6,30 +6,30 @@ import type { AIProvider } from "./types";
 function buildMockFragments(todayISO: string) {
   return [
     {
-      title: "подзвонити бухгалтеру",
+      title: "call the accountant",
       priority: "high",
       due_date: todayISO,
       time_estimate_min: 15,
-      tags: ["дзвінок"],
-      source_text: "терміново подзвонити бухгалтеру до обіду",
+      tags: ["call"],
+      source_text: "urgently call the accountant before lunch",
     },
     {
-      title: "купити молоко",
+      title: "buy milk",
       priority: "low",
-      tags: ["покупки"],
-      source_text: "купити молоко",
+      tags: ["shopping"],
+      source_text: "buy milk",
     },
     {
-      title: "записатись до стоматолога",
+      title: "book a dentist appointment",
       priority: "medium",
       tags: [],
-      source_text: "десь на тижні записатись до стоматолога",
+      source_text: "sometime this week book a dentist appointment",
     },
     {
-      title: "хм... та штука з Олею, і ще щось було",
+      title: "hm... that thing with Olya, and there was something else",
       priority: "medium",
       tags: [],
-      source_text: "хм... не знаю, та штука з Олею, і ще щось було",
+      source_text: "hm... not sure, that thing with Olya, and there was something else",
       unparsed: true,
     },
   ];

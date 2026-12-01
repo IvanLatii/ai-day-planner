@@ -16,13 +16,13 @@ const DONE_COLLAPSED_KEY = "ai-day-planner:today-done-collapsed";
 type SortMode = "priority" | "time";
 
 const SORT_LABEL: Record<SortMode, string> = {
-  priority: "Пріоритет",
-  time: "Час",
+  priority: "Priority",
+  time: "Time",
 };
 
 const SORT_OPTION_LABEL: Record<SortMode, string> = {
-  priority: "За пріоритетом",
-  time: "За часом",
+  priority: "By priority",
+  time: "By time",
 };
 
 function ChevronDownIcon({ className = "h-4 w-4" }: { className?: string }) {
@@ -159,7 +159,7 @@ export default function TodayPage() {
         aria-expanded={!doneCollapsed}
         className="flex h-11 items-center justify-between text-sm font-medium text-zinc-500 dark:text-zinc-400"
       >
-        Виконано ({doneTasks.length})
+        Done ({doneTasks.length})
         <ChevronDownIcon className={`h-4 w-4 transition-transform ${doneCollapsed ? "" : "rotate-180"}`} />
       </button>
       {!doneCollapsed && (
@@ -177,7 +177,7 @@ export default function TodayPage() {
       <div className="flex flex-1 flex-col">
         <EmptyState variant={inboxTasks.length > 0 ? "today-has-inbox" : "today-new"} />
         {doneSection && <div className="mt-auto px-6 pb-6">{doneSection}</div>}
-        {doneToast && <UndoToast message="Виконано" onUndo={handleUndo} />}
+        {doneToast && <UndoToast message="Done" onUndo={handleUndo} />}
       </div>
     );
   }
@@ -186,7 +186,7 @@ export default function TodayPage() {
     <div className="flex flex-1 flex-col gap-6 px-6 py-6">
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h1 className={PAGE_HEADING_CLASS}>Сьогодні</h1>
+          <h1 className={PAGE_HEADING_CLASS}>Today</h1>
           <SortModeToggle mode={sortMode} onChange={handleSortChange} />
         </div>
         <p className="text-sm text-zinc-500 dark:text-zinc-400">{formatTodayFull()}</p>
@@ -197,7 +197,7 @@ export default function TodayPage() {
         ))}
       </div>
       {doneSection}
-      {doneToast && <UndoToast message="Виконано" onUndo={handleUndo} />}
+      {doneToast && <UndoToast message="Done" onUndo={handleUndo} />}
     </div>
   );
 }

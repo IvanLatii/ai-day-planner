@@ -14,7 +14,7 @@ export function UndoToast({ message, onUndo }: { message: string; onUndo: () => 
         <span className="font-medium opacity-70">{message}</span>
         <button type="button" onClick={onUndo} className="flex shrink-0 items-center gap-2 font-semibold">
           <UndoIcon />
-          Відмінити
+          Undo
         </button>
       </div>
     </div>

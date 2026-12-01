@@ -6,21 +6,21 @@ export function capitalize(text: string): string {
 export function formatDueDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   const date = new Date(y, m - 1, d);
-  return new Intl.DateTimeFormat("uk-UA", {
+  return new Intl.DateTimeFormat("en-US", {
     day: "numeric",
     month: "short",
   }).format(date);
 }
 
-// e.g. "21 липня, вівторок" — full month name, lowercase weekday (reads as
+// e.g. "Tuesday, July 21" — full month name, lowercase weekday (reads as
 // one continuous phrase, not two separated labels).
 export function formatTodayFull(date: Date = new Date()): string {
-  const datePart = new Intl.DateTimeFormat("uk-UA", {
+  const datePart = new Intl.DateTimeFormat("en-US", {
     day: "numeric",
     month: "long",
   }).format(date);
-  const weekday = new Intl.DateTimeFormat("uk-UA", { weekday: "long" }).format(date);
-  return `${datePart}, ${weekday}`;
+  const weekday = new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(date);
+  return `${weekday}, ${datePart}`;
 }
 
 function todayISODate(): string {
@@ -36,8 +36,8 @@ export function isOverdue(dueDateIso: string): boolean {
 }
 
 export function formatTimeEstimate(min: number): string {
-  if (min < 60) return `${min} хв`;
+  if (min < 60) return `${min} min`;
   const h = Math.floor(min / 60);
   const rest = min % 60;
-  return rest === 0 ? `${h} год` : `${h} год ${rest} хв`;
+  return rest === 0 ? `${h} h` : `${h} h ${rest} min`;
 }

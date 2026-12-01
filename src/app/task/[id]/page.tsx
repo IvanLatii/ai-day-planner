@@ -50,7 +50,7 @@ function EditableTitle({
       onInput={(e) => resizeToFit(e.currentTarget)}
       onBlur={(e) => onCommit(e.target.value)}
       rows={1}
-      aria-label="Назва задачі"
+      aria-label="Task title"
       className={`min-w-0 flex-1 resize-none overflow-hidden border-none bg-transparent p-0 outline-none focus:ring-0 ${DETAIL_TITLE_CLASS}`}
     />
   );
@@ -134,10 +134,10 @@ export default function TaskDetailPage() {
   if (!task) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center">
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">Задачу не знайдено.</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">Task not found.</p>
         <button type="button" onClick={() => router.back()} className={BACK_BUTTON_CLASS}>
           <BackIcon />
-          Назад
+          Back
         </button>
       </div>
     );
@@ -171,7 +171,7 @@ export default function TaskDetailPage() {
     <div className="flex flex-1 flex-col px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6">
       <button type="button" onClick={() => router.back()} className={`${BACK_BUTTON_CLASS} mb-4`}>
         <BackIcon />
-        Назад
+        Back
       </button>
 
       <div className="flex flex-1 flex-col gap-4">
@@ -185,7 +185,7 @@ export default function TaskDetailPage() {
               <button
                 type="button"
                 onClick={() => toggleDone(task.id)}
-                aria-label={isDone ? "Скасувати виконання" : "Позначити виконаною"}
+                aria-label={isDone ? "Mark as not done" : "Mark as done"}
                 className="-mr-2 -mt-[1px] -mb-[3px] flex min-w-11 shrink-0 items-center justify-center py-[3px]"
               >
                 <span className="flex h-[30px] items-center justify-center">
@@ -205,14 +205,14 @@ export default function TaskDetailPage() {
 
           {hasQuote && (
             <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Оригінальний запис: {task.source_text}
+              Original note: {task.source_text}
             </p>
           )}
         </div>
 
         <div className="space-y-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
           <div className="text-xs text-zinc-500">
-            Пріоритет
+            Priority
             <div className="mt-1 flex gap-4">
               <div className="min-w-0 flex-1">
                 <PriorityField
@@ -225,7 +225,7 @@ export default function TaskDetailPage() {
           </div>
           <div className="flex gap-4">
             <label className="block min-w-0 flex-1 text-xs text-zinc-500">
-              Дедлайн
+              Deadline
               <input
                 type="date"
                 defaultValue={task.due_date ?? ""}
@@ -236,11 +236,11 @@ export default function TaskDetailPage() {
               />
             </label>
             <label className="block min-w-0 flex-1 text-xs text-zinc-500">
-              Хвилин
+              Minutes
               <input
                 type="number"
                 min={0}
-                placeholder="напр. 30"
+                placeholder="e.g. 30"
                 defaultValue={task.time_estimate_min ?? ""}
                 onBlur={(e) =>
                   updateTask(task.id, {
@@ -254,7 +254,7 @@ export default function TaskDetailPage() {
             </label>
           </div>
           <div className="text-xs text-zinc-500">
-            Теги
+            Tags
             <div className="mt-1">
               <TagEditor
                 tags={task.tags}
@@ -271,7 +271,7 @@ export default function TaskDetailPage() {
             className={OUTLINE_BUTTON_CLASS}
           >
             <ReturnIcon />
-            Повернути у Вхідні
+            Move back to Inbox
           </button>
         )}
 
@@ -285,7 +285,7 @@ export default function TaskDetailPage() {
             className={OUTLINE_BUTTON_CLASS}
           >
             <ForwardIcon />
-            Перенести у Сьогодні
+            Move to Today
           </button>
         )}
 
@@ -298,11 +298,11 @@ export default function TaskDetailPage() {
           }`}
         >
           <TrashIcon />
-          Видалити задачу
+          Delete task
         </button>
       </div>
 
-      {deletedToast && <UndoToast message="Задачу видалено" onUndo={handleUndoDelete} />}
+      {deletedToast && <UndoToast message="Task deleted" onUndo={handleUndoDelete} />}
     </div>
   );
 }

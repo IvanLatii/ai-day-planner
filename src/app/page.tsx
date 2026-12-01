@@ -66,8 +66,8 @@ export default function InboxPage() {
     return (
       <>
         <EmptyState variant="inbox-empty" />
-        {movedTask && <UndoToast message="Перенесено у Сьогодні" onUndo={handleUndoMove} />}
-        {clearedTasks && <UndoToast message="Вхідні очищено" onUndo={handleUndoClear} />}
+        {movedTask && <UndoToast message="Moved to Today" onUndo={handleUndoMove} />}
+        {clearedTasks && <UndoToast message="Inbox cleared" onUndo={handleUndoClear} />}
       </>
     );
   }
@@ -75,11 +75,11 @@ export default function InboxPage() {
   return (
     <div className="flex flex-1 flex-col gap-3 px-6 py-6">
       <div className="flex items-center justify-between gap-3">
-        <h1 className={PAGE_HEADING_CLASS}>Вхідні</h1>
+        <h1 className={PAGE_HEADING_CLASS}>Inbox</h1>
         <button
           type="button"
           onClick={handleClearInbox}
-          aria-label="Очистити Вхідні"
+          aria-label="Clear Inbox"
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-zinc-100 text-zinc-500 active:scale-95 dark:bg-zinc-800 dark:text-zinc-400"
         >
           <TrashIcon />
@@ -101,12 +101,12 @@ export default function InboxPage() {
           }}
           className={`${PRIMARY_BUTTON_CLASS} shadow-lg`}
         >
-          Підтвердити задачі
+          Confirm tasks
         </button>
       </div>
 
-      {movedTask && <UndoToast message="Перенесено у Сьогодні" onUndo={handleUndoMove} />}
-      {clearedTasks && <UndoToast message="Вхідні очищено" onUndo={handleUndoClear} />}
+      {movedTask && <UndoToast message="Moved to Today" onUndo={handleUndoMove} />}
+      {clearedTasks && <UndoToast message="Inbox cleared" onUndo={handleUndoClear} />}
     </div>
   );
 }

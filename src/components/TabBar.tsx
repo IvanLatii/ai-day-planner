@@ -50,12 +50,12 @@ export function TabBar() {
       <div className="app-column flex">
         <TabLink
           href="/"
-          label="Вхідні"
+          label="Inbox"
           icon={<InboxIcon />}
           active={pathname === "/"}
           badge={inboxTasks.length}
         />
-        <TabLink href="/today" label="Сьогодні" icon={<TodayIcon />} active={pathname === "/today"} />
+        <TabLink href="/today" label="Today" icon={<TodayIcon />} active={pathname === "/today"} />
       </div>
     </nav>
   );

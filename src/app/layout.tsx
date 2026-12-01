@@ -25,7 +25,7 @@ const alumniSans = Alumni_Sans({
 export const metadata: Metadata = {
   title: "Prism",
   description:
-    "Вивали все, що в голові — ШІ розбере на задачі та план на сьогодні.",
+    "Dump everything on your mind — AI turns it into tasks and a plan for today.",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="uk"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${alumniSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

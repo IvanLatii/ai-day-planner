@@ -76,7 +76,7 @@ export function useVoiceDictation({
     if (!Ctor) return;
 
     const recognition = new Ctor();
-    recognition.lang = "uk-UA";
+    recognition.lang = "en-US";
     recognition.continuous = true;
     recognition.interimResults = true;
 

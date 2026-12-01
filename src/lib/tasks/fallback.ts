@@ -5,7 +5,7 @@ import type { ParsedFragment } from "./types";
 export function buildFallbackFragment(sourceText: string): ParsedFragment {
   const trimmed = sourceText.trim();
   return {
-    title: trimmed.length > 0 ? trimmed : "Нерозпізнаний фрагмент",
+    title: trimmed.length > 0 ? trimmed : "Unrecognised fragment",
     priority: "medium",
     tags: [],
     source_text: trimmed,

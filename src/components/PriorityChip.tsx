@@ -3,21 +3,21 @@
 import type { Priority } from "@/lib/tasks/types";
 
 const LABEL: Record<Priority, string> = {
-  high: "П1",
-  medium: "П2",
-  low: "П3",
+  high: "P1",
+  medium: "P2",
+  low: "P3",
 };
 
 const FULL_LABEL: Record<Priority, string> = {
-  high: "Високий",
-  medium: "Середній",
-  low: "Низький",
+  high: "High",
+  medium: "Medium",
+  low: "Low",
 };
 
 const DETAIL_LABEL: Record<Priority, string> = {
-  high: "Пріоритет 1",
-  medium: "Пріоритет 2",
-  low: "Пріоритет 3",
+  high: "Priority 1",
+  medium: "Priority 2",
+  low: "Priority 3",
 };
 
 const STYLE: Record<Priority, string> = {
@@ -44,7 +44,7 @@ export function PriorityChip({
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Пріоритет: ${FULL_LABEL[priority]}. Тап, щоб змінити.`}
+      aria-label={`Priority: ${FULL_LABEL[priority]}. Tap to change.`}
       className="flex min-h-11 w-8 shrink-0 items-center justify-center active:scale-95"
     >
       <span
