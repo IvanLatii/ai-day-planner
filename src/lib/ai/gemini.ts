@@ -45,9 +45,13 @@ export const geminiProvider: AIProvider = {
         },
       });
     } catch (err) {
-      throw new AIProviderError(
-        err instanceof Error ? err.message : "network_error"
-      );
+      // free-tier limit used up: a short reason the UI can explain (not the raw API message)
+      const status = (err as { status?: number } | null)?.status;
+      const msg = err instanceof Error ? err.message : "";
+      if (status === 429 || /429|RESOURCE_EXHAUSTED|quota/i.test(msg)) {
+        throw new AIProviderError("quota_exceeded");
+      }
+      throw new AIProviderError(msg || "network_error");
     }
 
     const raw = response.text;

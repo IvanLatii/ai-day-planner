@@ -10,6 +10,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   missing_api_key: "ШІ тимчасово недоступний (немає ключа). Спробуй пізніше.",
   network_error: "Немає з'єднання з ШІ. Перевір інтернет і спробуй ще раз.",
   empty_response: "ШІ не відповів. Спробуй ще раз.",
+  quota_exceeded: "Безкоштовний ліміт ШІ на сьогодні вичерпано. Спробуй пізніше.",
 };
 
 function errorMessage(reason: string): string {
